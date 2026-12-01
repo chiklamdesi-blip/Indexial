@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СИСТЕМА</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  
+  .screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background-color: #000;
+  }
+
+  .screen.active { display: flex; }
+
+  /* Экран 1 */
+  #screen1 { background: #111; }
+  #yandexBtn {
+    background: #fc3f1d; color: #fff; border: none; padding: 20px 50px;
+    font-size: 1.8rem; font-weight: bold; border-radius: 10px; cursor: pointer;
+    box-shadow: 0 0 30px #fc3f1d; text-transform: uppercase;
+  }
+
+  /* Экран 2 */
+  #screen2 { cursor: pointer; }
+  #blinkText {
+    font-size: 4rem; font-weight: 900; text-transform: uppercase;
+    animation: colorChange 0.5s infinite alternate;
+  }
+  @keyframes colorChange {
+    0% { color: #ff0033; text-shadow: 0 0 20px #ff0033; }
+    25% { color: #00ff00; text-shadow: 0 0 20px #00ff00; }
+    50% { color: #00ffff; text-shadow: 0 0 20px #00ffff; }
+    75% { color: #ff00ff; text-shadow: 0 0 20px #ff00ff; }
+    100% { color: #ffff00; text-shadow: 0 0 20px #ffff00; }
+  }
+
+  /* Экран 3 */
+  #screen3 { background: #000; padding: 20px; }
+  #screen3 h1 {
+    color: #ff0033; font-size: 2.5rem; text-transform: uppercase; 
+    text-shadow: 0 0 15px #ff0033; margin-bottom: 10px;
+  }
+  .arrow-down {
+    color: #0f0; font-size: 5rem; font-weight: bold;
+    animation: bounce 1s infinite alternate; margin-bottom: 30px;
+  }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(20px); } }
+
+  /* Кнопка "Нажми если гей" */
+  #gayBtn {
+    background: #800080; color: #fff; border: none; padding: 20px 40px;
+    font-size: 1.5rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 0 25px #800080; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Скрытый аудиоплеер -->
+  <audio id="loudSound" preload="auto">
+    <source src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Экран 1 -->
+  <div id="screen1" class="screen active">
+    <button id="yandexBtn">ОТКРЫТЬ ЯНДЕКС</button>
+  </div>
+
+  <!-- Экран 2 -->
+  <div id="screen2" class="screen">
+    <div id="blinkText">НАЖМИ</div>
+  </div>
+
+  <!-- Экран 3 -->
+  <div id="screen3" class="screen">
+    <h1>Кирилл лох нищий</h1>
+    <div class="arrow-down">↓</div>
+    <button id="gayBtn">Нажми если гей</button>
+  </div>
+
+<script>
+  const screen1 = document.getElementById('screen1');
+  const screen2 = document.getElementById('screen2');
+  const screen3 = document.getElementById('screen3');
+  const audio = document.getElementById('loudSound');
+
+  // 1. Кнопка Яндекс
+  document.getElementById('yandexBtn').addEventListener('click', () => {
+    // Включаем звук
+    audio.volume = 1.0;
+    audio.play().catch(e => console.log("Звук заблокирован"));
+    
+    // Переключаем экран сразу
+    screen1.classList.remove('active');
+    screen2.classList.add('active');
+
+    // Открываем Яндекс в новой вкладке (через небольшую задержку, чтобы браузер успел переключить экран)
+    setTimeout(() => {
+      window.open('https://ya.ru', '_blank');
+    }, 100);
+  });
+
+  // 2. Клик по экрану с мигающей надписью
+  screen2.addEventListener('click', () => {
+    screen2.classList.remove('active');
+    screen3.classList.add('active');
+  });
+
+  // 3. Кнопка "Нажми если гей" 
+  document.getElementById('gayBtn').addEventListener('click', () => {
+    audio.volume = 1.0;
+    audio.play().catch(e => console.log("Звук заблокирован"));
+    window.open('https://vt.tiktok.com/ZSs9R2hgv/', '_blank'); 
+  });
+</script>
+</body>
+</html>
